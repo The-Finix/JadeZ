@@ -214,6 +214,7 @@ public class WailaConfig implements IWailaConfig {
 						.orElse(BossBarOverlapMode.PUSH_DOWN)
 						.forGetter(General::getBossBarOverlapMode),
 				Codec.BOOL.fieldOf("builtinCamouflage").orElse(true).forGetter(General::getBuiltinCamouflage),
+				Codec.BOOL.fieldOf("healthOnlyMode").orElse(false).forGetter(General::getHealthOnlyMode),
 				ExtraOptions.CODEC.orElseGet(() -> JadeCodecs.createFromEmptyMap(ExtraOptions.CODEC.codec()))
 						.forGetter($ -> $.extraOptions)).apply(i, General::new));
 
@@ -228,6 +229,7 @@ public class WailaConfig implements IWailaConfig {
 		private boolean itemModNameTooltip;
 		private BossBarOverlapMode bossBarOverlapMode;
 		private boolean builtinCamouflage;
+		private boolean healthOnlyMode;
 		private PerspectiveMode perspectiveMode;
 		private final ExtraOptions extraOptions;
 
@@ -276,6 +278,7 @@ public class WailaConfig implements IWailaConfig {
 				boolean itemModNameTooltip,
 				BossBarOverlapMode bossBarOverlapMode,
 				boolean builtinCamouflage,
+				boolean healthOnlyMode,
 				ExtraOptions extraOptions) {
 			this.displayTooltip = displayTooltip;
 			this.displayBlocks = displayBlocks;
@@ -289,7 +292,18 @@ public class WailaConfig implements IWailaConfig {
 			this.itemModNameTooltip = itemModNameTooltip;
 			this.bossBarOverlapMode = bossBarOverlapMode;
 			this.builtinCamouflage = builtinCamouflage;
+			this.healthOnlyMode = healthOnlyMode;
 			this.extraOptions = extraOptions;
+		}
+
+		@Override
+		public boolean getHealthOnlyMode() {
+			return healthOnlyMode;
+		}
+
+		@Override
+		public void setHealthOnlyMode(boolean healthOnlyMode) {
+			this.healthOnlyMode = healthOnlyMode;
 		}
 
 		@Override
